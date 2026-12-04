@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIFTY 50 F&O Analytics</title>
+<meta name="description" content="Exploratory data analysis of NIFTY 50 futures and options, January 2021 to September 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="NIFTY 50 F&O Analytics">
+<meta property="og:description" content="Exploratory data analysis of NIFTY 50 futures and options, January 2021 to September 2026.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#/overview" aria-label="NIFTY 50 F&O home">
+      <img src="assets/logo-mark.svg" width="30" height="30" alt="">
+      <span>NIFTY 50 <b>F&amp;O</b></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <a href="#/overview" data-r="overview">Overview</a>
+      <a href="#/futures" data-r="futures">Futures</a>
+      <a href="#/options" data-r="options">Options</a>
+      <a href="#/analytics" data-r="analytics">Analytics</a>
+      <a href="#/ml" data-r="ml">ML Models</a>
+      <a href="#/about" data-r="about">About</a>
+    </nav>
+    <span class="badge" id="apiBadge">Connecting to backend…</span>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap status-box" id="statusBox">
+  <div>
+    <h3 id="statusTitle">Loading NIFTY 50 derivatives corpus…</h3>
+    <p id="statusMsg">Fetching 2.56M+ NSE futures, options, and ML records from FastAPI.</p>
+  </div>
+  <button id="retryBtn" type="button" hidden>Retry connection</button>
+</div>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="page" data-page="overview">
+  <div class="hero wrap">
+    <div class="hero-copy">
+      <p class="pill"><i></i> January 2021 to September 2026</p>
+      <h1>Six years of NIFTY futures and options, drawn out.</h1>
+      <p class="lead">Price, open interest, volatility and positioning for India's most traded index derivatives, explored chart by chart from 2.56M+ NSE records.</p>
+      <div class="cta">
+        <a class="btn primary" href="#/options">Explore options</a>
+        <a class="btn" href="#/analytics">See the analytics</a>
+      </div>
+      <dl class="mini" id="heroMini"></dl>
+    </div>
+
+    <div class="hero-art-wrap"><img class="hero-art" src="assets/hero-art.svg" width="600" height="540" alt="Illustration of rising candlestick towers under a glowing sun"></div>
+  </div>
+
+  <div class="band">
+    <div class="wrap kpis" id="kpis"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What this project asks of the data</h2>
+      <p>Four questions drive the analysis. Each one has its own page.</p>
+    </div>
+    <div class="qa">
+      <a class="q" href="#/futures">
+        <img class="q-art" src="assets/q-futures.svg" width="600" height="500" alt="">
+        <h3>Does the futures premium say where price is going?</h3>
+        <p>Basis, open interest and rollover, expiry by expiry.</p><span>Open futures</span>
+      </a>
+      <a class="q" href="#/options">
+        <img class="q-art" src="assets/q-options.svg" width="600" height="500" alt="">
+        <h3>Where are traders placing their bets?</h3>
+        <p>Open interest by strike, max pain and the Black–Scholes volatility smile.</p><span>Open options</span>
+      </a>
+      <a class="q" href="#/analytics">
+        <img class="q-art" src="assets/q-analytics.svg" width="600" height="500" alt="">
+        <h3>How often does volatility surprise?</h3>
+        <p>Fat tails, volatility clustering, and what moves together.</p><span>Open analytics</span>
+      </a>
+      <a class="q" href="#/ml">
+        <img class="q-art" src="assets/q-ml.svg" width="600" height="500" alt="">
+        <h3>Can any of it be predicted?</h3>
+        <p>Seven classifiers benchmarked on next-session NIFTY direction.</p><span>Open ML models</span>
+      </a>
+    </div>
+
+    <div class="sec-head">
+      <h2>The index, and the activity behind it</h2>
+      <p>Move the cursor along either chart; they share the same dates.</p>
+    </div>
+    <div class="grid g1">
+      <div class="panel">
+        <header><h3>NIFTY 50 futures close</h3><p>Weekly near-month closing level, points.</p></header>
+        <div class="cv tall"><canvas id="c-price"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>Futures and options volume</h3><p>Weekly average of daily traded contracts, in millions.</p></header>
+        <div class="cv short"><canvas id="c-volume"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g2-1">
+      <div class="panel">
+        <header><h3>Monthly returns</h3><p>Each cell is one calendar month. Teal gained, coral lost.</p></header>
+        <div id="h-monthly" class="heat"></div>
+      </div>
+      <div class="panel">
+        <header><h3>Where the turnover sits</h3><p>Share of futures notional and options premium turnover across NIFTY 50 contracts.</p></header>
+        <div class="cv"><canvas id="c-turnover"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g1">
+      <div class="panel">
+        <header><h3>20-day realised volatility through the years</h3><p>Annualised volatility of daily futures returns, %. Higher means wider price swings.</p></header>
+        <div class="cv"><canvas id="c-vix"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FUTURES ============ -->
+<section class="page" data-page="futures">
+  <div class="wrap">
+    <div class="page-head"><div class="ph-text">
+      <h1>Futures</h1>
+      <p>The near-month contract trades at a premium to spot that shrinks to zero at expiry. These charts look at that premium, how many contracts are open, and how many get rolled.</p>
+    </div><img class="ph-art" src="assets/futures.svg" width="560" height="340" alt="Candlesticks with spot and futures lines converging"></div>
+    <div class="grid g1">
+      <div class="panel">
+        <header><h3>Futures premium over spot</h3><p>Last 250 trading days with reported underlying value, % of spot. It rises after expiry and converges toward zero on expiry day.</p></header>
+        <div class="cv tall"><canvas id="c-basis"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <header><h3>Futures open interest</h3><p>Weekly, in lakh contracts. Sharp drops follow monthly expiries.</p></header>
+        <div class="cv"><canvas id="c-oi"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>Rollover to the next month</h3><p>Share of expiry-day open interest already positioned in far contracts, last 24 expiries.</p></header>
+        <div class="cv"><canvas id="c-roll"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <header><h3>Term structure on three days</h3><p>Annualised premium for the 1st, 2nd and 3rd month contract, on a calm, a median and a stressed volatility day.</p></header>
+        <div class="cv"><canvas id="c-term"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>What changed open interest</h3><p>Each dot is a trading day. Futures return on the x-axis, daily change in open interest on the y-axis.</p></header>
+        <div class="cv"><canvas id="c-quad"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OPTIONS ============ -->
+<section class="page" data-page="options">
+  <div class="wrap">
+    <div class="page-head"><div class="ph-text">
+      <h1>Options</h1>
+      <p>A snapshot of the NIFTY 50 option chain on the last trading day of the dataset (<span id="optDate">—</span>), followed by Black–Scholes implied volatility and the put–call ratio over time.</p>
+    </div><img class="ph-art" src="assets/options.svg" width="560" height="340" alt="Option payoff curve above open interest bars"></div>
+    <div class="grid g1">
+      <div class="panel">
+        <header><h3>Open interest by strike</h3><p>Lakh contracts across active expiries. Calls sit above the spot and act as resistance; puts sit below and act as support.</p></header>
+        <div class="cv tall"><canvas id="c-strike"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <header><h3>Max pain</h3><p>Total payout to option buyers if the index settled at each strike. The amber bar marks the max pain strike.</p></header>
+        <div class="cv"><canvas id="c-pain"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>The volatility smile</h3><p>Black–Scholes implied volatility by distance from spot on <span id="smileDate">—</span>. Puts cost more than calls: the smile leans left.</p></header>
+        <div class="cv"><canvas id="c-smile"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2-1">
+      <div class="panel">
+        <header><h3>Implied volatility surface</h3><p>Strike distance across, days to expiry down. Darker means more expensive options.</p></header>
+        <div id="h-surface" class="heat"></div>
+      </div>
+      <div class="panel">
+        <header><h3>Size of Thursday moves</h3><p>Absolute daily futures return on every Thursday session.</p></header>
+        <div class="cv"><canvas id="c-thu"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g1">
+      <div class="panel">
+        <header><h3>Put–call ratio</h3><p>Weekly open interest ratio (PE / CE). Above 1 means more puts than calls are open; the dashed line marks 1.</p></header>
+        <div class="cv"><canvas id="c-pcr"></canvas></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANALYTICS ============ -->
+<section class="page" data-page="analytics">
+  <div class="wrap">
+    <div class="page-head"><div class="ph-text">
+      <h1>Analytics</h1>
+      <p>The statistical side: what daily returns really look like, whether volatility persists into the next 20 days, and which market signals move together.</p>
+    </div><img class="ph-art" src="assets/analytics.svg" width="560" height="340" alt="Bell curve with fat tails highlighted"></div>
+    <div class="grid g2">
+      <div class="panel">
+        <header><h3>Daily return distribution</h3><p>Bars are the data; the line is a normal curve with the same mean and spread. Real tails are fatter.</p></header>
+        <div class="cv"><canvas id="c-hist"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>20-day against 60-day volatility</h3><p>Short-term (20-day) and medium-term (60-day) annualised realised volatility of NIFTY futures, weekly.</p></header>
+        <div class="cv"><canvas id="c-rv"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="panel">
+        <header><h3>Does volatility cluster?</h3><p>Each dot pairs today's 20-day realised volatility with realised volatility over the next 20 days. Dots near the dashed line show persistence.</p></header>
+        <div class="cv"><canvas id="c-vixrv"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>Return by weekday</h3><p>Average daily return, %. Small differences; read them with caution.</p></header>
+        <div class="cv"><canvas id="c-dow"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2-1">
+      <div class="panel">
+        <header><h3>What moves together</h3><p>Correlation of daily changes. Teal moves in step, coral moves opposite.</p></header>
+        <div id="h-corr" class="heat"></div>
+      </div>
+      <div class="panel prose">
+        <header><h3>How to read this</h3></header>
+        <p>Correlation measures direction, not cause. Inspecting Put–Call Ratio changes alongside price returns and Open Interest shifts reveals how hedging flows react during selloffs.</p>
+        <p>Use the volatility clustering scatter to observe volatility regimes: turbulent periods tend to cluster around elevated values before decaying back toward the 13.4% long-run mean.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ML ============ -->
+<section class="page" data-page="ml">
+  <div class="wrap">
+    <div class="page-head"><div class="ph-text">
+      <h1>ML models</h1>
+      <p>Seven models evaluated across 43 engineered features with purged chronological splits to classify next-session NIFTY 50 direction (-1 Down, 0 Sideways, +1 Up).</p>
+      <p class="note" id="mlNote">Loading live Notebook 06 evaluation artifacts…</p>
+    </div><img class="ph-art" src="assets/ml.svg" width="560" height="340" alt="Neural network diagram"></div>
+    <div class="grid g2">
+      <div class="panel">
+        <header><h3>Model comparison</h3><p>Validation set accuracy across all 7 benchmarked classifiers (%), highlighting the selected Extra Trees model.</p></header>
+        <div class="cv"><canvas id="c-models"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>Feature importance</h3><p>Top 10 predictors ranked by Extra Trees Gini impurity importance.</p></header>
+        <div class="cv"><canvas id="c-feat"></canvas></div>
+      </div>
+    </div>
+    <div class="grid g2-1">
+      <div class="panel">
+        <header><h3>Held-out test set: net bullish score vs return</h3><p>117 chronological test days (Apr–Sep 2026): Extra Trees Up−Down probability tilt vs realised return %.</p></header>
+        <div class="cv"><canvas id="c-pred"></canvas></div>
+      </div>
+      <div class="panel">
+        <header><h3>Direction confusion matrix</h3><p>117 test days. Rows are what happened, columns what Extra Trees predicted.</p></header>
+        <div id="h-conf" class="heat conf"></div>
+      </div>
+    </div>
+    <div class="grid g1">
+      <div class="panel">
+        <header>
+          <h3>Live experimental inference</h3>
+          <p>Load any real historical feature vector from the test split and run live inference through the saved Extra Trees scikit-learn pipeline.</p>
+        </header>
+        <div class="ml-bar">
+          <label for="sampleIdx">Test row (0–116):</label>
+          <input id="sampleIdx" type="number" min="0" max="116" value="0">
+          <button class="btn primary" id="runInferBtn" type="button" style="padding:9px 18px;font-size:.9rem">Run live prediction</button>
+          <span id="inferMeta" style="font-size:.88rem;color:var(--muted)"></span>
+        </div>
+        <div class="ml-out" id="inferOut" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" data-page="about">
+  <div class="wrap">
+    <div class="page-head"><div class="ph-text">
+      <h1>About this project</h1>
+      <p>An exploratory data analysis and machine learning study of NIFTY 50 futures and options, built to understand how Indian index derivatives behave across calm and stressed markets.</p>
+    </div><img class="ph-art" src="assets/about.svg" width="560" height="340" alt="Five-stage analysis pipeline"></div>
+    <div class="grid g3">
+      <div class="panel fact"><b id="aDays">—</b><span>trading days covered</span></div>
+      <div class="panel fact"><b>Jan 2021 – Sep 2026</b><span>date range (Sep partial)</span></div>
+      <div class="panel fact"><b id="aRows">—</b><span>cleaned NSE records</span></div>
+    </div>
+
+    <div class="sec-head"><h2>How the analysis was built</h2></div>
+    <ol class="steps">
+      <li><h3>Collect</h3><p>Daily NSE NIFTY 50 futures, call options (CE), and put options (PE) bhavcopy records.</p></li>
+      <li><h3>Clean</h3><p>Deduplicate 2.68M raw rows down to 2.56M columnar Parquet observations.</p></li>
+      <li><h3>Engineer</h3><p>Futures basis, rollover, put–call ratio, realised volatility, and 43 ML features.</p></li>
+      <li><h3>Explore</h3><p>Distributions, volatility surfaces, strike open interest, and rank correlations.</p></li>
+      <li><h3>Model</h3><p>Seven classifiers benchmarked on expanding purged chronological splits.</p></li>
+    </ol>
+
+    <div class="sec-head"><h2>Any questions?</h2></div>
+    <div class="faq">
+      <details><summary>What is the futures basis?</summary><p>The gap between a futures price and the spot price. It reflects the cost of carrying the index until expiry, and shrinks toward zero on expiry day.</p></details>
+      <details><summary>What is max pain?</summary><p>The strike at which option buyers, taken together, would receive the smallest payout if the index settled there. Some traders watch it near expiry; the evidence is mixed.</p></details>
+      <details><summary>Why is the put–call ratio useful?</summary><p>It compares open put contracts with open call contracts. A high ratio can mean traders are hedging or selling puts for support; it is a sentiment gauge, not a forecast.</p></details>
+      <details><summary>Is this financial advice?</summary><p>No. This is an empirical academic research project. Our Extra Trees test accuracy of 38.46% highlights market efficiency—past indicators cannot reliably predict short-term index direction.</p></details>
+      <details id="dataQ"><summary>Is the data on this site real?</summary><p id="dataA">Yes. Every chart, statistic, option implied volatility calculation, and ML benchmark is computed live by the FastAPI backend from 2,566,793 cleaned NSE NIFTY 50 futures and options contract records (January 2021 to September 2026).</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>NIFTY 50 F&amp;O Analytics</b> is an educational research project. Nothing here is investment advice. Trading in futures and options involves substantial risk of loss.</p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip"></div>
+<script src="vendor/chart.umd.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

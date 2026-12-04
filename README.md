@@ -25,7 +25,7 @@ The study analyzes market behaviour across NIFTY 50 Index Futures, Call Options 
 
 Beyond traditional notebook-based research, the project includes:
 - A high-performance **FastAPI backend** exposing clean analytics, time-series, and ML inference endpoints.
-- A financial terminal-inspired **Next.js 14 web application** featuring dark and light modes, interactive Recharts visualizations, date-range filtering, and a live machine learning inference playground.
+- A crisp static **Chart.js 4.4 web application** (`frontend/`) featuring bespoke SVG illustrations, interactive multi-chart EDA dashboards, Black–Scholes implied volatility surfaces, and a live machine learning inference explorer.
 
 ---
 
@@ -53,7 +53,7 @@ Beyond traditional notebook-based research, the project includes:
 | **ML Predictors** | 43 engineered features |
 | **Selected ML Model** | Extra Trees Classifier (120 trees, balanced subsample) |
 | **Recorded Metrics** | Test Accuracy: 38.46% · Test Macro F1: 0.3224 |
-| **Architecture** | FastAPI Backend + Next.js 14 App Router Frontend |
+| **Architecture** | FastAPI Backend + Static Chart.js Web Frontend |
 
 ---
 
@@ -125,32 +125,30 @@ The machine learning task is formulated as a 3-class market direction classifica
 
 ## 🖥️ Web Application Features
 
-The full-stack web application provides an intuitive interface for exploring the research outputs:
+The full-stack web application provides an intuitive interface for exploring the research outputs across six hash-routed pages (`#/overview` through `#/about`):
 
-1. **Overview Dashboard (`/`):**
-   - High-level scale indicators, trading days, and date span.
-   - Market share breakdown for Volume and Open Interest.
-   - ML experiment summary and data constraint disclosure notices.
-2. **Futures Analytics (`/futures`):**
-   - Area chart of closing price trajectories.
-   - Daily volume bars and Open Interest trendlines.
-   - Interactive date-range filters with financial presets (`All`, `2021-22`, `2023-24`, `2025-26`).
-   - Paginated, sortable contract records table.
-3. **Options Analytics (`/options`):**
-   - Put-Call Ratio (PCR) trajectory comparing OI-based vs. volume-based ratios.
-   - Side-by-side CE vs. PE volume and open interest comparisons.
-   - Strike-price distribution table (top active strikes).
-   - Expiry cycle and cluster breakdown table.
-4. **Comparative Analytics (`/analytics`):**
-   - Full descriptive statistics table (mean, std, quartiles, skewness, kurtosis).
-   - Dynamic Heatmap toggling between Spearman rank and Pearson linear correlation matrices.
-   - Cross-instrument market share allocations.
-5. **Machine Learning & Playground (`/ml`):**
-   - Complete architectural hyperparameters and 3x3 test confusion matrix.
-   - Top 15 features by Gini impurity importance.
-   - **Interactive Live Inference Playground:** loads authentic test/validation vectors and runs real-time inference against the trained model pipeline (`/api/v1/ml/predict`).
-6. **About Page (`/about`):**
-   - Methodology, technology stack, and academic disclaimers.
+1. **Overview (`#/overview`):**
+   - Hero scale indicators, trading days, latest 20-day realised volatility, and Put-Call Ratio.
+   - Weekly NIFTY 50 futures close and combined F&O contract volume charts.
+   - 2021–2026 calendar monthly returns heatmap and instrument turnover breakdown.
+   - 20-day realised volatility trajectory across market regimes.
+2. **Futures (`#/futures`):**
+   - Futures premium (basis %) over spot proxy across the last 250 reported trading days.
+   - Weekly Futures Open Interest and last-24 expiry rollover percentages.
+   - Contango/stress term structure curve (1st, 2nd, 3rd month) and daily OI buildup quadrants.
+3. **Options (`#/options`):**
+   - Latest trading day (25 Sep 2026) Open Interest by strike and Max Pain payout analysis.
+   - Black–Scholes implied volatility smile and strike-vs-DTE IV surface heatmap.
+   - Thursday absolute return distribution and weekly Put-Call Ratio (PCR) trajectory.
+4. **Analytics (`#/analytics`):**
+   - Empirical daily return distribution overlaid with a fitted normal bell curve.
+   - 20-day vs 60-day realised volatility comparison and volatility clustering scatter plot.
+   - Day-of-week average return bars and 6x6 daily-change Pearson correlation heatmap.
+5. **Machine Learning (`#/ml`):**
+   - Validation accuracy comparison across all 7 evaluated classifiers, Top 10 predictor features, held-out test set bullish tilt vs return trace, and 3x3 confusion matrix.
+   - **Live Experimental Inference:** loads authentic held-out test vectors (`/api/v1/ml/sample`) and runs live inference through the saved Extra Trees pipeline (`/api/v1/ml/predict`).
+6. **About (`#/about`):**
+   - Dataset scale facts, five-stage research pipeline, FAQ, and academic disclaimers.
 
 ---
 
@@ -160,20 +158,20 @@ The full-stack web application provides an intuitive interface for exploring the
 nifty50-FnO-eda/
 ├── backend/                  # FastAPI REST API
 │   ├── app/
-│   │   ├── api/routes/       # Endpoints: overview, futures, options, analytics, ml, health
+│   │   ├── api/routes/       # Endpoints: dashboard, overview, futures, options, analytics, ml, health
 │   │   ├── core/             # Configuration, CORS, error handling
 │   │   ├── schemas/          # Pydantic v2 validation models
-│   │   └── services/         # Data loading, analytics, and ML inference services
-│   ├── tests/                # 30 Pytest integration tests
+│   │   └── services/         # Data loading, dashboard aggregation, analytics, and ML inference
+│   ├── tests/                # 31 Pytest integration tests
 │   └── requirements.txt
 │
-├── frontend/                 # Next.js 14 App Router Application
-│   ├── src/
-│   │   ├── app/              # Routes: /, /futures, /options, /analytics, /ml, /about
-│   │   ├── components/       # Layouts, Sidebar, Header, ThemeProvider, UI components
-│   │   └── lib/              # Centralized API client, TypeScript interfaces, utilities
-│   ├── tailwind.config.js    # Financial terminal design system tokens
-│   └── package.json
+├── frontend/                 # Static HTML/CSS/JS + Chart.js 4.4 Frontend
+│   ├── index.html            # Six-page SPA shell and semantic layout
+│   ├── styles.css            # Bricolage Grotesque & Figtree design system
+│   ├── app.js                # Live FastAPI data fetcher, router, heatmaps, and Chart.js builders
+│   ├── config.js             # Local/Production API base URL resolver
+│   ├── assets/               # Custom SVG illustrations, logos, and OpenGraph imagery
+│   └── vendor/chart.umd.js   # Bundled Chart.js 4.4.1
 │
 ├── data/                     # Raw, processed Parquet, and ML datasets
 ├── models/                   # Serialized Extra Trees pipeline artifacts
@@ -186,8 +184,6 @@ nifty50-FnO-eda/
 
 ### Prerequisites
 - Python 3.10+ (tested with Python 3.11/3.15)
-- Node.js 18+ (tested with Node 20/26)
-- npm 9+
 
 ### 1. Clone the Repository
 ```bash
@@ -214,19 +210,10 @@ Backend Swagger docs: [http://localhost:8000/docs](http://localhost:8000/docs)
 Health check: [http://localhost:8000/api/v1/health](http://localhost:8000/api/v1/health)
 
 ### 3. Frontend Setup
-In a separate terminal:
+In a separate terminal, serve the zero-build static frontend folder on port 3000:
 ```bash
 cd frontend
-
-# Install Node dependencies
-npm install
-
-# Run type check and lint
-npm run type-check
-npm run lint
-
-# Start Next.js development server
-npm run dev
+python3 -m http.server 3000
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
@@ -243,12 +230,12 @@ docker-compose up --build
 - **Frontend:** [http://localhost:3000](http://localhost:3000)
 - **Backend API:** [http://localhost:8000/docs](http://localhost:8000/docs)
 
-### Production Hosting Recommendations
+### Production Hosting
 
-| Service | Recommended Platform | Notes |
+| Service | Platform | Notes |
 |---|---|---|
-| **Frontend** | Vercel / Netlify / Node Container | Set `NEXT_PUBLIC_API_URL` to your production backend URL. |
-| **Backend** | Render / Fly.io / AWS ECS / GCP Cloud Run | Dedicated container with **minimum 1GB RAM** to retain parquet datasets and the Extra Trees joblib pipeline in memory. |
+| **Frontend** | Vercel (`frontend/vercel.json`) | Zero-build static deployment; `config.js` points to Render API in production. |
+| **Backend** | Render (`render.yaml`) | Python FastAPI service with PyArrow predicate pushdown and cached aggregations. |
 
 ---
 
