@@ -151,15 +151,18 @@ class DashboardService:
             )
             prev_close = end_px
 
-        # Turnover shares: Futures notional turnover vs CE & PE premium turnover
+        # Turnover shares: Futures notional turnover vs CE & PE premium turnover (sums cleanly to 100.0%)
         fut_turn = float(merged["Turnover_Lakhs"].sum())
         ce_prem = float(merged["CE_Premium_Turnover"].sum())
         pe_prem = float(merged["PE_Premium_Turnover"].sum())
         tot_turn = fut_turn + ce_prem + pe_prem
+        fut_pct = round((fut_turn / tot_turn) * 100.0, 1)
+        ce_pct = round((ce_prem / tot_turn) * 100.0, 1)
+        pe_pct = round(100.0 - fut_pct - ce_pct, 1)
         turnover = [
-            TurnoverSlice(name="Index futures", val=round((fut_turn / tot_turn) * 100.0, 1)),
-            TurnoverSlice(name="Call options (premium)", val=round((ce_prem / tot_turn) * 100.0, 1)),
-            TurnoverSlice(name="Put options (premium)", val=round((pe_prem / tot_turn) * 100.0, 1)),
+            TurnoverSlice(name="Index futures", val=fut_pct),
+            TurnoverSlice(name="Call options (premium)", val=ce_pct),
+            TurnoverSlice(name="Put options (premium)", val=pe_pct),
         ]
 
         # Futures basis (last 250 trading days where Underlying Value exists)
@@ -293,11 +296,30 @@ class DashboardService:
         def _extract_iv_row(exp_ts: pd.Timestamp, m_grid: list[float]) -> list[Optional[float]]:
             dte_d = (exp_ts - pd.Timestamp(last_date)).days
             T_yr = dte_d / 365.0
+            r_rate = 0.065
             c_e = c_last[(c_last["Expiry"] == exp_ts) & (c_last["No. of contracts"] > 0)]
             p_e = p_last[(p_last["Expiry"] == exp_ts) & (p_last["No. of contracts"] > 0)]
+
+            # Infer expiry spot equivalent via Put-Call Parity at ATM strike for smooth ATM join
+            s_eff = spot
+            cp_pair = pd.merge(
+                c_e[["Strike Price", "Close"]],
+                p_e[["Strike Price", "Close"]],
+                on="Strike Price",
+                suffixes=("_c", "_p"),
+            ).dropna()
+            if not cp_pair.empty and T_yr > 0:
+                atm_pair = cp_pair.iloc[(cp_pair["Strike Price"] - spot).abs().argsort()[:1]].iloc[0]
+                f_imp = float(atm_pair["Strike Price"]) + math.exp(r_rate * T_yr) * (
+                    float(atm_pair["Close_c"]) - float(atm_pair["Close_p"])
+                )
+                cand_s = f_imp * math.exp(-r_rate * T_yr)
+                if 0.9 * spot < cand_s < 1.1 * spot:
+                    s_eff = cand_s
+
             ivs: list[Optional[float]] = []
             for m in m_grid:
-                target_k = spot * (1.0 + m)
+                target_k = s_eff * (1.0 + m)
                 is_call = m >= 0.0
                 df_side = c_e if is_call else p_e
                 if df_side.empty:
@@ -308,7 +330,7 @@ class DashboardService:
                 for _, crow in cand.iterrows():
                     px = crow["Close"] if pd.notna(crow["Close"]) and crow["Close"] > 0 else crow["LTP"]
                     if pd.notna(px):
-                        iv_val = _implied_vol(float(px), spot, float(crow["Strike Price"]), T_yr, 0.065, is_call)
+                        iv_val = _implied_vol(float(px), s_eff, float(crow["Strike Price"]), T_yr, r_rate, is_call)
                         if iv_val is not None:
                             break
                 ivs.append(iv_val)
@@ -374,7 +396,17 @@ class DashboardService:
         m_feat = ml_service.get_feature_importance()
         m_hist = ml_service.get_historical_predictions(limit=200, offset=0)
 
-        ret_map = dict(zip(merged["Date"].dt.strftime("%Y-%m-%d"), merged["Return"].fillna(0.0)))
+        audit_path = data_service.ml_dir / "target_audit.parquet"
+        if audit_path.is_file():
+            audit_df = pd.read_parquet(audit_path, columns=["Date", "Next_Session_Return"])
+            ret_map = dict(
+                zip(
+                    pd.to_datetime(audit_df["Date"]).dt.strftime("%Y-%m-%d"),
+                    audit_df["Next_Session_Return"].fillna(0.0),
+                )
+            )
+        else:
+            ret_map = dict(zip(merged["Date"].dt.strftime("%Y-%m-%d"), merged["Return"].fillna(0.0)))
         ml_models = [
             MLModelBar(
                 name=m.model,

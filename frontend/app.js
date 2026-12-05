@@ -522,7 +522,7 @@
       },
       options: {
         plugins: { legend: { position: "top", align: "end" }, tooltip: { callbacks: { label: c => ` Today ${f1(c.parsed.x)}% → next 20d ${f1(c.parsed.y)}%` } } },
-        scales: { x: yAxis("20-day vol today %", { min: 5 }), y: yAxis("realised vol, next 20 days %", { min: 5 }) }
+        scales: { x: yAxis("20-day vol today %", { min: 4 }), y: yAxis("realised vol, next 20 days %", { min: 4 }) }
       }
     });
 
@@ -613,17 +613,17 @@
         scales: {
           x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0, callback(v) { return M.dates[v] ? M.dates[v].slice(5) : ""; } } },
           y: yAxis("net prob %", { position: "left" }),
-          y1: yAxis("return %", { position: "right", grid: { display: false } })
+          y1: yAxis("next-session return %", { position: "right", grid: { display: false } })
         }
       }
     });
 
-    const cm = M.confusion, tot = cm.flat().reduce((a, b) => a + b, 0);
+    const cm = M.confusion, tot = cm.flat().reduce((a, b) => a + b, 0), cmMax = Math.max(...cm.flat()) || 1;
     heat($("#h-conf"), {
       rows: M.confusionLabels,
       cols: M.confusionLabels,
       vals: cm,
-      color: (v, i, j) => (i === j ? mix("#E3F6F0", "#0E9F7E", v / 30) : mix("#FCEBEC", "#E5484D", v / 30)),
+      color: (v, i, j) => (i === j ? mix("#E3F6F0", "#0E9F7E", v / cmMax) : mix("#FCEBEC", "#E5484D", v / cmMax)),
       fmt: v => `${v}<small>${(v / tot * 100).toFixed(0)}%</small>`,
       tipFn: (v, r, c) => `Actual ${r}, Predicted ${c}: <b>${v}</b> days`
     });
@@ -697,7 +697,7 @@
       a.classList.toggle("on", on);
       on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     });
-    document.title = (r === "overview" ? "" : titles[r] + " · ") + "NIFTY 50 F&O Analytics";
+    document.title = (r === "overview" ? "" : titles[r] + " · ") + "NIFTY Futures and Options, an EDA analysis";
     if (F && !built[r]) {
       built[r] = true;
       B[r] && B[r]();
@@ -710,15 +710,12 @@
     const titleEl = $("#statusTitle");
     const msgEl = $("#statusMsg");
     const retryBtn = $("#retryBtn");
-    const badge = $("#apiBadge");
 
     box.hidden = false;
     box.classList.remove("error");
     retryBtn.hidden = true;
     titleEl.textContent = "Loading NIFTY 50 derivatives corpus…";
     msgEl.textContent = `Fetching real historical analytics from ${API_BASE}/dashboard`;
-    badge.className = "badge";
-    badge.textContent = "Connecting to backend…";
 
     try {
       const res = await fetch(`${API_BASE}/dashboard`, { cache: "no-store" });
@@ -728,9 +725,6 @@
       F = window.FNO = json.data;
 
       box.hidden = true;
-      badge.className = "badge live";
-      badge.textContent = "Live NSE data · not financial advice";
-      badge.title = `Connected to ${API_BASE} (${inr(F.stats.totalRecords)} cleaned records)`;
 
       Object.keys(built).forEach(k => delete built[k]);
       route();
@@ -740,8 +734,6 @@
       retryBtn.hidden = false;
       titleEl.textContent = "Unable to connect to the FastAPI backend";
       msgEl.innerHTML = `${err.message || "Connection failed"} — ensure backend is running at <code>${API_BASE}</code> (e.g. <code>uvicorn backend.app.main:app --port 8000</code>).`;
-      badge.className = "badge err";
-      badge.textContent = "Backend offline";
     }
   }
 
