@@ -41,7 +41,7 @@
   - Futures & Options summary panels.
   - Recharts Donut charts for Volume Share and Open Interest Share.
   - Recharts horizontal bar chart for instrument record distribution.
-  - ML experiment summary card (775 obs, 43 features, 38.46% test accuracy).
+  - ML experiment summary card (775 obs, 43 features, 40.17% test accuracy).
   - Explicit Data Limitation warning banner regarding the derivatives-implied Underlying Value proxy.
   - Direct navigation cards to upcoming sections.
 - **Stub Routes:** `/futures`, `/options`, `/analytics`, `/ml`, `/about`.
@@ -72,7 +72,7 @@
      - Interactive Correlation Matrix Heatmap supporting toggling between Spearman (rank) and Pearson (linear) coefficients with dynamic visual cell tinting.
      - Market share breakdown for Volume and Open Interest across Futures, CE, and PE.
   4. **Machine Learning Page (`/ml`):**
-     - Primary evaluation benchmark cards (Test Accuracy: 38.46%, Test Macro F1: 0.3224, 43 Predictor Features, Extra Trees Classifier).
+     - Primary evaluation benchmark cards (Test Accuracy: 40.17%, Test Macro F1: 0.3368, 43 Predictor Features, Extra Trees Classifier).
      - Architecture & hyperparameter specifications (120 trees, max depth 10, balanced subsample weights).
      - Dataset partition details: Train 541, Validation 115, Test 117 (note explaining 2 purged boundary records).
      - 3x3 Test Confusion Matrix breakdown across Down (-1), Sideways (0), and Up (+1) classes.

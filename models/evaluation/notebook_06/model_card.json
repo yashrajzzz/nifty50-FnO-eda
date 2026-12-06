@@ -5,20 +5,20 @@
   "selected_model_type": "Tuned classifier",
   "primary_selection_metric": "Validation Macro F1",
   "validation_metrics": {
-    "Accuracy": 0.46956521739130436,
-    "Balanced_Accuracy": 0.3720462543991956,
-    "Macro_Precision": 0.3699322689888727,
-    "Macro_Recall": 0.3720462543991956,
-    "Macro_F1": 0.3704094554664415,
-    "Log_Loss": 0.9958392738227582
+    "Accuracy": 0.4608695652173913,
+    "Balanced_Accuracy": 0.36551030668677725,
+    "Macro_Precision": 0.36376180101670297,
+    "Macro_Recall": 0.36551030668677725,
+    "Macro_F1": 0.3639995128486177,
+    "Log_Loss": 0.9951001688210318
   },
   "final_test_metrics": {
-    "Accuracy": 0.38461538461538464,
-    "Balanced_Accuracy": 0.3226519654291211,
-    "Macro_Precision": 0.32234294268192576,
-    "Macro_Recall": 0.3226519654291211,
-    "Macro_F1": 0.322396494060662,
-    "Log_Loss": 1.026155482288226
+    "Accuracy": 0.4017094017094017,
+    "Balanced_Accuracy": 0.33683636259224164,
+    "Macro_Precision": 0.33683636259224164,
+    "Macro_Recall": 0.33683636259224164,
+    "Macro_F1": 0.33683636259224164,
+    "Log_Loss": 1.027433237277141
   },
   "target_column": "Target_Direction",
   "raw_class_mapping": {

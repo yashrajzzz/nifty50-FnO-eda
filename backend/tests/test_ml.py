@@ -35,15 +35,15 @@ def test_model_metrics_endpoint(client: TestClient) -> None:
 
     data = payload["data"]
     test_metrics = data["final_test_metrics"]
-    assert test_metrics["Accuracy"] == 0.3846
-    assert test_metrics["Macro_F1"] == 0.3224
-    assert test_metrics["Balanced_Accuracy"] == 0.3227
+    assert test_metrics["Accuracy"] == 0.4017
+    assert test_metrics["Macro_F1"] == 0.3368
+    assert test_metrics["Balanced_Accuracy"] == 0.3368
 
     val_comparison = data["validation_comparison"]
     assert len(val_comparison) == 7
     # Top model by validation Macro F1 is Extra Trees
     assert val_comparison[0]["model"] == "Extra Trees"
-    assert val_comparison[0]["macro_f1"] == 0.3704
+    assert val_comparison[0]["macro_f1"] == 0.364
 
     cv_folds = data["purged_cv_folds"]
     assert len(cv_folds) == 3
@@ -77,8 +77,8 @@ def test_historical_predictions_endpoint(client: TestClient) -> None:
 
     data = payload["data"]
     assert data["total_records"] == 117
-    assert data["recorded_accuracy"] == 0.3846
-    assert data["recorded_macro_f1"] == 0.3224
+    assert data["recorded_accuracy"] == 0.4017
+    assert data["recorded_macro_f1"] == 0.3368
 
     cm = data["confusion_matrix"]
     assert len(cm) == 3

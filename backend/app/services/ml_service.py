@@ -320,8 +320,8 @@ class MLService:
         return HistoricalPredictionsResponse(
             total_records=len(filtered),
             returned_records=len(items),
-            recorded_accuracy=0.3846,
-            recorded_macro_f1=0.3224,
+            recorded_accuracy=0.4017,
+            recorded_macro_f1=0.3368,
             confusion_matrix=cm_data,
             predictions=items,
         )

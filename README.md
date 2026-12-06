@@ -52,7 +52,7 @@ Beyond traditional notebook-based research, the project includes:
 | **Common Sessions** | 1,421 simultaneously aligned trading days |
 | **ML Predictors** | 43 engineered features |
 | **Selected ML Model** | Extra Trees Classifier (120 trees, balanced subsample) |
-| **Recorded Metrics** | Test Accuracy: 38.46% · Test Macro F1: 0.3224 |
+| **Recorded Metrics** | Test Accuracy: 40.17% · Test Macro F1: 0.3368 |
 | **Architecture** | FastAPI Backend + Static Chart.js Web Frontend |
 
 ---
@@ -103,12 +103,14 @@ The machine learning task is formulated as a 3-class market direction classifica
 
 | Metric | Score |
 |---|---:|
-| **Accuracy** | **38.46%** |
-| **Macro F1** | **0.3224** |
-| **Balanced Accuracy** | 32.27% |
-| **Macro Precision** | 32.23% |
-| **Macro Recall** | 32.27% |
-| **Multiclass Log Loss** | 1.0262 |
+| **Accuracy** | **40.17%** |
+| **Macro F1** | **0.3368** |
+| **Balanced Accuracy** | 33.68% |
+| **Macro Precision** | 33.68% |
+| **Macro Recall** | 33.68% |
+| **Multiclass Log Loss** | 1.0274 |
+
+> **Baseline context:** in the test period 48.7% of sessions were "Down", so always predicting "Down" would score 48.7% accuracy. The model does not beat this baseline, which indicates next-session direction is not predictable from these end-of-day features.
 
 ### Dataset Partitions
 
@@ -244,7 +246,7 @@ docker-compose up --build
 - **Educational & Exploratory Tool:** This project is an academic research demonstration. It is not an algorithmic execution engine and does not provide financial or trading advice.
 - **Underlying Value Field:** Represents an options/futures proxy with ~68.26% coverage; it is not verified official cash spot closing data.
 - **No Lookahead Bias:** Feature engineering and cross-validation strictly employ purged walk-forward splits to prevent data leakage.
-- **Market Dynamics:** Derivatives direction prediction with historical end-of-day features is noisy; a 38.46% test accuracy reflects the difficulty of directional forecasting without intraday order flow or macroeconomic factors.
+- **Market Dynamics:** Derivatives direction prediction with historical end-of-day features is noisy; a 40.17% test accuracy reflects the difficulty of directional forecasting without intraday order flow or macroeconomic factors.
 
 ---
 

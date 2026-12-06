@@ -96,7 +96,7 @@ backend/
 
 ### 5. Machine Learning Integration
 - `GET /api/v1/ml/model-info`: Hyperparameters, pipeline steps, 43 feature names, split dates, and target provenance.
-- `GET /api/v1/ml/metrics`: Recorded test metrics (Accuracy: 38.46%, Macro F1: 0.3224), validation ranking (7 models), and purged CV summary.
+- `GET /api/v1/ml/metrics`: Recorded test metrics (Accuracy: 40.17%, Macro F1: 0.3368), validation ranking (7 models), and purged CV summary.
 - `GET /api/v1/ml/feature-importance`: Native Gini importance and validation permutation importance across all 43 features.
 - `GET /api/v1/ml/historical-predictions`: Test set predictions for 117 observations, confidence probabilities, and confusion matrix.
 - `GET /api/v1/ml/sample`: Fetch a real sample feature vector from test/validation splits for quick live testing.

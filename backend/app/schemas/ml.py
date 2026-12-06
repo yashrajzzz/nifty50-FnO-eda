@@ -132,8 +132,8 @@ class HistoricalPredictionsResponse(BaseModel):
 
     total_records: int = Field(..., description="Total test set records")
     returned_records: int = Field(..., description="Records in current response")
-    recorded_accuracy: float = Field(..., description="Recorded test set accuracy (38.46%)")
-    recorded_macro_f1: float = Field(..., description="Recorded test set Macro F1 (0.3224)")
+    recorded_accuracy: float = Field(..., description="Recorded test set accuracy (40.17%)")
+    recorded_macro_f1: float = Field(..., description="Recorded test set Macro F1 (0.3368)")
     confusion_matrix: list[ConfusionMatrixRow] = Field(..., description="3x3 confusion matrix breakdown")
     predictions: list[HistoricalPredictionItem] = Field(..., description="Historical predictions")
 
