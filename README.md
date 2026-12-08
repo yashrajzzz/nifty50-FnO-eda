@@ -137,7 +137,6 @@ The full-stack web application provides an intuitive interface for exploring the
 2. **Futures (`#/futures`):**
    - Futures premium (basis %) over spot proxy across the last 250 reported trading days.
    - Weekly Futures Open Interest and last-24 expiry rollover percentages.
-   - Contango/stress term structure curve (1st, 2nd, 3rd month) and daily OI buildup quadrants.
 3. **Options (`#/options`):**
    - Latest trading day (25 Sep 2026) Open Interest by strike and Max Pain payout analysis.
    - Black–Scholes implied volatility smile and strike-vs-DTE IV surface heatmap.

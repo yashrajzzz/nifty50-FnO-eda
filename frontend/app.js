@@ -320,54 +320,6 @@
         scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8 } }, y: yAxis(null, { min: 40, max: 100, ticks: { callback: v => v + "%" } }) }
       }
     });
-
-    const tc = [C.up, C.brand, C.down];
-    mk("c-term", {
-      type: "line",
-      data: {
-        labels: ["1st month", "2nd month", "3rd month"],
-        datasets: F.term.map((t, i) => ({
-          label: `${t.name} (Vol ${f1(t.rv)}%, ${t.date})`,
-          data: t.pts,
-          borderColor: tc[i],
-          backgroundColor: tc[i],
-          pointRadius: 5,
-          pointHoverRadius: 7,
-          pointBorderColor: "#fff",
-          pointBorderWidth: 2
-        }))
-      },
-      options: {
-        interaction: idx,
-        plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.parsed.y.toFixed(2)}%` } } },
-        scales: { x: { grid: { display: false } }, y: yAxis("annualised premium", { ticks: { callback: v => v + "%" } }) }
-      }
-    });
-
-    const qc = { "Long buildup": C.up, "Short covering": C.sky, "Short buildup": C.down, "Long unwinding": C.amber };
-    mk("c-quad", {
-      type: "scatter",
-      data: {
-        datasets: Object.keys(F.quad).map(k => ({
-          label: k,
-          data: F.quad[k],
-          backgroundColor: qc[k] + "AA",
-          pointRadius: 3.2,
-          pointHoverRadius: 6
-        }))
-      },
-      options: {
-        plugins: {
-          legend: { position: "bottom" },
-          tooltip: {
-            callbacks: {
-              label: c => ` ${c.dataset.label} (${c.raw.d}): price ${sign(c.parsed.x, 2)}%, OI ${sign(c.parsed.y, 1)}%`
-            }
-          }
-        },
-        scales: { x: yAxis("NIFTY daily return %", { grid: { color: C.grid } }), y: yAxis("Open interest change %") }
-      }
-    });
   };
 
   B.options = () => {
