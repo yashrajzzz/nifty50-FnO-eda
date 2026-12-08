@@ -506,34 +506,6 @@
       }
     });
 
-    mk("c-pred", {
-      data: {
-        labels: M.dates,
-        datasets: [
-          { type: "line", label: "Bullish Tilt (P(Up) − P(Down) %)", data: M.netSignal, borderColor: C.brand, yAxisID: "y" },
-          { type: "bar", label: "Session Return %", data: M.actualReturn, backgroundColor: M.actualReturn.map(v => v >= 0 ? C.up + "77" : C.down + "77"), yAxisID: "y1" }
-        ]
-      },
-      options: {
-        interaction: idx,
-        plugins: {
-          crosshair: 1,
-          legend: { position: "top", align: "end" },
-          tooltip: {
-            callbacks: {
-              title: i => fmtDate(M.dates[i[0].dataIndex]),
-              label: c => ` ${c.dataset.label}: ${sign(c.parsed.y, 2)}%`
-            }
-          }
-        },
-        scales: {
-          x: { grid: { display: false }, ticks: { maxTicksLimit: 6, maxRotation: 0, callback(v) { return M.dates[v] ? M.dates[v].slice(5) : ""; } } },
-          y: yAxis("net prob %", { position: "left" }),
-          y1: yAxis("next-session return %", { position: "right", grid: { display: false } })
-        }
-      }
-    });
-
     const cm = M.confusion, tot = cm.flat().reduce((a, b) => a + b, 0), cmMax = Math.max(...cm.flat()) || 1;
     heat($("#h-conf"), {
       rows: M.confusionLabels,

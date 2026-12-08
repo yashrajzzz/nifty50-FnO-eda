@@ -117,6 +117,7 @@ a{color:inherit}
 .heat .rl{justify-content:flex-end;padding-right:8px}
 .heat .cell{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:7px;font-weight:600;cursor:default;transition:transform .1s}
 .heat .cell:hover{transform:scale(1.08);position:relative;z-index:1;outline:2px solid var(--ink)}
+.heat.conf{max-width:720px;margin:0 auto}
 .heat.conf .cell{min-height:92px;font:800 1.45rem var(--display);flex-direction:column;border-radius:14px}
 .heat.conf .cell small{font:500 .75rem var(--body);opacity:.85}
 
