@@ -324,7 +324,6 @@
 
   B.options = () => {
     $("#optDate").textContent = fmtDate(F.lastDate);
-    $("#smileDate").textContent = fmtDate(F.lastDate);
 
     const ch = F.chain, lbl = ch.map(o => inr(o.k));
     mk("c-strike", {
@@ -365,31 +364,6 @@
         },
         scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } }, y: yAxis(null, { ticks: { display: false } }) }
       }
-    });
-
-    const sc = [C.down, C.brand, C.sky];
-    mk("c-smile", {
-      type: "line",
-      data: {
-        labels: F.smileM.map(m => (m > 0 ? "+" : "") + Math.round(m * 100) + "%"),
-        datasets: F.smile.map((s, i) => ({ label: s.d + " days", data: s.pts, borderColor: sc[i % sc.length], tension: 0.35, spanGaps: true }))
-      },
-      options: {
-        interaction: idx,
-        plugins: { crosshair: 1, legend: { position: "bottom" }, tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${f1(c.parsed.y)}%` } } },
-        scales: { x: { grid: { display: false }, title: { display: true, text: "strike vs spot" } }, y: yAxis("implied volatility %") }
-      }
-    });
-
-    const flat = F.surface.flat().filter(v => v != null);
-    const lo = Math.min(...flat), hi = Math.max(...flat);
-    heat($("#h-surface"), {
-      rows: F.expiries.map(d => d + " d"),
-      cols: F.moneyness.map(m => (m > 0 ? "+" : "") + Math.round(m * 100) + "%"),
-      vals: F.surface,
-      color: v => seq(v, lo, hi),
-      fmt: v => v.toFixed(1),
-      tipFn: (v, r, c) => `${r} · strike ${c}: <b>${v.toFixed(1)}%</b> IV`
     });
 
     const bins = [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3, 99], names = ["<0.25", "0.25–0.5", "0.5–0.75", "0.75–1", "1–1.5", "1.5–2", "2–3", "3+"];

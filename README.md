@@ -25,7 +25,7 @@ The study analyzes market behaviour across NIFTY 50 Index Futures, Call Options 
 
 Beyond traditional notebook-based research, the project includes:
 - A high-performance **FastAPI backend** exposing clean analytics, time-series, and ML inference endpoints.
-- A crisp static **Chart.js 4.4 web application** (`frontend/`) featuring bespoke SVG illustrations, interactive multi-chart EDA dashboards, Black–Scholes implied volatility surfaces, and a live machine learning inference explorer.
+- A crisp static **Chart.js 4.4 web application** (`frontend/`) featuring bespoke SVG illustrations, interactive multi-chart EDA dashboards and a live machine learning inference explorer.
 
 ---
 
@@ -139,7 +139,6 @@ The full-stack web application provides an intuitive interface for exploring the
    - Weekly Futures Open Interest and last-24 expiry rollover percentages.
 3. **Options (`#/options`):**
    - Latest trading day (25 Sep 2026) Open Interest by strike and Max Pain payout analysis.
-   - Black–Scholes implied volatility smile and strike-vs-DTE IV surface heatmap.
    - Thursday absolute return distribution and weekly Put-Call Ratio (PCR) trajectory.
 4. **Analytics (`#/analytics`):**
    - Empirical daily return distribution overlaid with a fitted normal bell curve.

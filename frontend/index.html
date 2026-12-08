@@ -159,7 +159,7 @@
   <div class="wrap">
     <div class="page-head"><div class="ph-text">
       <h1>Options</h1>
-      <p>A snapshot of the NIFTY 50 option chain on the last trading day of the dataset (<span id="optDate">—</span>), followed by Black–Scholes implied volatility and the put–call ratio over time.</p>
+      <p>A snapshot of the NIFTY 50 option chain on the last trading day of the dataset (<span id="optDate">—</span>), followed by max pain, the size of Thursday moves and the put–call ratio over time.</p>
     </div><img class="ph-art" src="assets/options.svg" width="560" height="340" alt="Option payoff curve above open interest bars"></div>
     <div class="grid g1">
       <div class="panel">
@@ -171,16 +171,6 @@
       <div class="panel">
         <header><h3>Max pain</h3><p>Total payout to option buyers if the index settled at each strike. The amber bar marks the max pain strike.</p></header>
         <div class="cv"><canvas id="c-pain"></canvas></div>
-      </div>
-      <div class="panel">
-        <header><h3>The volatility smile</h3><p>Black–Scholes implied volatility by distance from spot on <span id="smileDate">—</span>. Puts cost more than calls: the smile leans left.</p></header>
-        <div class="cv"><canvas id="c-smile"></canvas></div>
-      </div>
-    </div>
-    <div class="grid g2-1">
-      <div class="panel">
-        <header><h3>Implied volatility surface</h3><p>Strike distance across, days to expiry down. Darker means more expensive options.</p></header>
-        <div id="h-surface" class="heat"></div>
       </div>
       <div class="panel">
         <header><h3>Size of Thursday moves</h3><p>Absolute daily futures return on every Thursday session.</p></header>
