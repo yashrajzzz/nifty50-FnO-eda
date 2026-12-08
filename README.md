@@ -143,7 +143,7 @@ The full-stack web application provides an intuitive interface for exploring the
 4. **Analytics (`#/analytics`):**
    - Empirical daily return distribution overlaid with a fitted normal bell curve.
    - 20-day vs 60-day realised volatility comparison and volatility clustering scatter plot.
-   - Day-of-week average return bars and 6x6 daily-change Pearson correlation heatmap.
+   - 6x6 daily-change Pearson correlation heatmap.
 5. **Machine Learning (`#/ml`):**
    - Validation accuracy comparison across all 7 evaluated classifiers, Top 10 predictor features, held-out test set bullish tilt vs return trace, and 3x3 confusion matrix.
    - **Live Experimental Inference:** loads authentic held-out test vectors (`/api/v1/ml/sample`) and runs live inference through the saved Extra Trees pipeline (`/api/v1/ml/predict`).

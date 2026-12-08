@@ -452,16 +452,6 @@
       }
     });
 
-    const dn = ["Mon", "Tue", "Wed", "Thu", "Fri"];
-    mk("c-dow", {
-      type: "bar",
-      data: { labels: dn, datasets: [{ label: "Avg return", data: F.dow.map(d => d.mean), backgroundColor: F.dow.map(d => d.mean >= 0 ? C.up : C.down), borderRadius: 6 }] },
-      options: {
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` Average ${sign(c.parsed.y, 3)}%`, afterLabel: c => ` Up on ${f1(F.dow[c.dataIndex].up)}% of days` } } },
-        scales: { x: { grid: { display: false } }, y: yAxis("% per day", { ticks: { callback: v => v.toFixed(2) } }) }
-      }
-    });
-
     const shortCols = ["Return", "20d RV", "Fut OI", "Fut Vol", "Opt Vol", "PCR"];
     heat($("#h-corr"), {
       rows: F.corrNames,
